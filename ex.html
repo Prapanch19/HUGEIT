@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<body>
+<img src="expand-arrows.png" style="cursor: pointer;"height="60px"width= "60px" id="moveit" draggable="true" onmousedown="move(event)">
+<script>
+function move(event){
+    moveit.style.position='absolute';
+    moveit.style.zIndex=1000;
+    document.body.appendChild(moveit);
+    moveat(event.pageX,event.pageY);
+
+    function moveat(pageX,pageY){
+        moveit.style.left=pageX /* - moveit.offsetwidth/2 */+'px';
+        moveit.style.top=pageY /*- moveit.offsetheight/2 */+'px';
+    }
+
+    function onmousemove(event){
+        moveat(event.pageX,event.pageY);
+    }
+    document.addEventListener('mousemove',onmousemove);
+    moveit.onmouseup=function(){
+        document.removeEventListener('mousemove',onmousemove);
+        moveit.onmouseup=null;
+    };
+    
+
+};
+moveit.ondragstart=function(){
+    return false;
+};
+</script>
+</body>
+</html>

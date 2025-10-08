@@ -1,0 +1,12 @@
+<!DOCTYPE html>
+<html>
+<form method="POST">
+    {% csrf_token %}
+    <h1>Add Student:</h1>
+    <label>Name:</label>
+    <input type="text" name="stdname"><br>
+    <label>Student no.:</label>
+    <input type="text" name="stdnum"><br>
+    <input type="submit" value="ADD">
+</form>
+</html>

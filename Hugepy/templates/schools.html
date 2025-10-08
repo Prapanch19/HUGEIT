@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <style>
+        .school-details {
+            display: none;
+            border: 1px solid #ccc;
+            padding: 10px;
+        }
+        .school-cell {
+            text-align: center;
+            background-color: aliceblue;
+            width: 100px;
+            height: 100px;
+            text-decoration: none;
+            color: black;
+            cursor: pointer; /* Add cursor pointer to indicate clickable */
+        }
+        a{
+            text-decoration: none;
+            color: black;
+        }
+    </style>
+</head>
+<body>
+    <form method="POST">
+        {% csrf_token %}
+        <div style="text-align: right;">
+            <input type="submit" name="addschool" value="+">
+        </div>
+        <table border="1" align="center">
+            <tr>
+                {% for d in data %}
+                <td id="sch_{{ d.id }}" class="school-cell" onclick="details(this)">
+                    <a>{{ d.name }}</a>
+                    <!-- Use data attribute to store school id -->
+                    <input type="hidden" class="school-id" value="{{ d.id }}">
+                </td>
+                {% endfor %}
+            </tr>
+        </table>
+        
+        {% for d in data %}
+        <div id="studet_{{ d.id }}" class="school-details">
+            <h1>School Name: {{ d.name }}</h1>
+            <h1>Mobile No.: {{ d.mobileno }}</h1>
+            <br>
+            <div style="text-align: right;">
+                <button><a href="{% url 'cstu' sclid=d.id %}" class="add-student-link">+</a></button>
+            </div>
+            <h3>Student Details:</h3>
+            <table border="1">
+                <tr><th>Name</th><th>St No.</th></tr>
+                {% for de in details %}
+                {% if de.school_id == d.id %}
+                <tr>
+                    <td>{{ de.stdname }}</td>
+                    <td>{{ de.stdno }}</td>
+                </tr>
+                {% endif %}
+                {% endfor %}
+            </table>
+        </div>
+        {% endfor %}
+    </form>
+
+    <script>
+        function details(cell) {
+            // Find the school id from data attribute
+            cell.querySelector('a').style.color="blue";
+            var schoolId = cell.querySelector('.school-id').value;
+            var schoolIdb = cell.querySelector('.school-id');
+            var detailsDiv = document.getElementById("studet_" + schoolId);
+            
+            if (detailsDiv.style.display === "block") {
+                detailsDiv.style.display = "none";
+            } else {
+                detailsDiv.style.display = "block";
+            }
+            
+            // Hide other school details
+            var allSchoolDetails = document.querySelectorAll('.school-details');
+            var allSchoolid=document.querySelectorAll('.school-id');
+            allSchoolDetails.forEach(function(item) {
+                if (item !== detailsDiv) {
+                    item.style.display = 'none';
+                }
+            });
+            allSchoolid.forEach(function(item) {
+                if (item !== cell) {
+                    item.querySelector('a').style.color="black";
+                }
+            });
+        }
+    </script>
+</body>
+</html>

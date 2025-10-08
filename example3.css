@@ -1,0 +1,85 @@
+nav > ul{ 
+    text-align: center;
+    list-style: none;
+}
+nav > ul > li{
+    display: inline-block;
+    margin-right: 20px;
+    height:250px;
+    width: 150px;
+    background-color:grey;
+    text-align: center;
+    color: white;
+    opacity: 90%;
+    padding-top: 30px;
+    
+}
+body{
+    background-image: url('images.jpeg');
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    background-size: 100%;
+}
+ul{
+    list-style:none;
+}
+footer > ul > li{
+    display: inline-block;
+    margin-right: 10px;
+}
+footer{
+    text-align: center;
+    bottom:0;
+    background-color:gray;
+    color: white;
+    position: fixed;
+    width: 100%;
+    opacity: 50%;
+    
+}
+a:link{
+    text-decoration: none;
+    color:white;
+}
+a:hover{
+    text-decoration: none;
+    color: black;
+}
+nav > ul > li {
+    transition: transform .2s;
+}
+nav > ul > li:hover{
+    transform: scale(1.1);
+}
+.ul_class{
+    position:absolute;
+    width:150px;
+    left:-120px;
+    top:200px;
+    transition: 0.3s;
+    height: 30px;
+    background-color: grey;
+}
+.ul_class:hover{
+    left:0;
+}
+.ul_class > ul{
+    text-align: right;
+    list-style: none;
+    margin-top: 0;
+    margin-bottom: 0;
+    margin-right: 0;
+    margin-left: 0;
+    padding:0;
+}
+.ul_class > ul > li{
+    display: inline-block;
+    margin-top: 0;
+    margin-bottom: 0;
+    margin-right: 0;
+    margin-left: 0;
+    padding: 5px;
+}
+h2{
+    color: black;
+}

@@ -1,0 +1,16 @@
+<html>
+<body>
+<form method="POST" enctype="multipart/form-data">
+    {% csrf_token %}
+    <label>Image:</label>
+    <input type="file" name="imgsrc" id="imgsrc"><br><br>
+    <input type="submit" name="upload" value="Upload"><br><br>
+    <table border="1">
+        <tr><th>Image</th><th>Options</th></tr>
+        {% for d in data %}
+        <tr><td><img src="{{d.i.url}}" width="100px"></td><td><button><a style="text-decoration: none;color: black;" href="{% url 'edit' d.id %}">Edit</a></button><button><a style="text-decoration: none;color: black;" href="{% url 'deletei' d.id %}">Delete</a></button></td></tr>
+        {% endfor %}
+    </table>
+</form>
+</body>
+</html>

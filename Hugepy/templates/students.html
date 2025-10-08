@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html>
+    <body>
+        <form method="POST">
+        {% csrf_token %}
+        <h1>Name:{{s.name}}</h1>
+        <h1>Mobile No.:{{s.mobileno}}</h1>
+        <br>
+        <h3>Student Details:</h3>
+        <div style="text-align: right;"><input type="submit" name="addstudent" value="+"></div>
+        <table border="1">
+            <tr><th>Name</th><th>St No.</th></tr>
+            {% for d in data %}
+            <tr>
+                <td>{{d.stdname}}</td>
+                <td>{{d.stdno}}</td>
+            </tr>
+            {% endfor %}
+        </table>
+        </form>
+    </body>
+</html>
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Schools and Students</title>
+    <script>
+        function showSchoolDetails(schoolId) {
+            // Find the selected school element and show details
+            var selectedSchool = document.getElementById('school_' + schoolId);
+            var schoolDetails = selectedSchool.nextElementSibling;
+
+            // Hide all other school details
+            var allSchoolDetails = document.querySelectorAll('.school-details');
+            allSchoolDetails.forEach(function(item) {
+                if (item !== schoolDetails) {
+                    item.style.display = 'none';
+                }
+            });
+
+            // Toggle display of the selected school details
+            if (schoolDetails.style.display === 'block') {
+                schoolDetails.style.display = 'none';
+            } else {
+                schoolDetails.style.display = 'block';
+            }
+        }
+    </script>
+    <style>
+        .school-details {
+            display: none;
+            margin-top: 10px;
+            border: 1px solid #ccc;
+            padding: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div>
+        <table border="1" align="center">
+            <thead>
+                <tr>
+                    <th>School Name</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for school in schools %}
+                <tr id="school_{{ school.id }}">
+                    <td>
+                        <a href="#" onclick="showSchoolDetails({{ school.id }})">
+                            {{ school.name }}
+                        </a>
+                    </td>
+                </tr>
+                <tr class="school-details">
+                    <td colspan="1">
+                        <h2>School Details:</h2>
+                        <h3>Name: {{ school.name }}</h3>
+                        <h3>Mobile No.: {{ school.mobileno }}</h3>
+
+                        <h2>Students:</h2>
+                        <table border="1">
+                            <thead>
+                                <tr>
+                                    <th>Name</th>
+                                    <th>Student No.</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for student in students %}
+                                {% if student.school_id == school.id %}
+                                <tr>
+                                    <td>{{ student.stdname }}</td>
+                                    <td>{{ student.stdno }}</td>
+                                </tr>
+                                {% endif %}
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</body>
+</html>
+from django.shortcuts import render, get_object_or_404, redirect
+from .models import School, Student
+
+def school_list(request):
+    schools = School.objects.all()
+    students = None
+    selected_school = None
+
+    if request.method == 'POST':
+        # Handle form submission if needed
+        pass
+    else:
+        school_id = request.GET.get('school_id')
+        if school_id:
+            selected_school = get_object_or_404(School, pk=school_id)
+            students = Student.objects.filter(school=selected_school)
+
+    return render(request, 'school_list.html', {'schools': schools, 'students': students, 'selected_school': selected_school})
+
+def create_student(request, sclid):
+    school = get_object_or_404(School, pk=sclid)
+
+    if request.method == 'POST':
+        # Handle student creation if needed
+        pass
+
+    return render(request, 'create_student.html', {'school': school})
